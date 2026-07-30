@@ -1,0 +1,18 @@
+#!/bin/zsh
+
+emulate -L zsh
+setopt pipe_fail
+
+if (( $# == 0 )); then
+  print -u2 "usage: pathcopy FILE_OR_FOLDER [...]"
+  exit 64
+fi
+
+typeset -a copied_paths
+typeset item
+
+for item in "$@"; do
+  copied_paths+=("${item:a}")
+done
+
+printf '%s\n' "${copied_paths[@]}" | pbcopy
