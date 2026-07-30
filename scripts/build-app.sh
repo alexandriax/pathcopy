@@ -73,6 +73,12 @@ done
   fail "missing src/pathcopy.applescript"
 [[ -f "$REPO_ROOT/assets/pathcopy-icon.png" ]] ||
   fail "missing assets/pathcopy-icon.png"
+[[ -f "$REPO_ROOT/VERSION" ]] ||
+  fail "missing VERSION"
+
+APP_VERSION="$(cat "$REPO_ROOT/VERSION")"
+printf '%s\n' "$APP_VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' ||
+  fail "VERSION must contain a semantic version such as 0.1.0"
 
 BUILD_DIR="$(mktemp -d "${TMPDIR:-/tmp}/pathcopy-build.XXXXXX")"
 TEMP_APP="$BUILD_DIR/$APP_NAME.app"
@@ -122,7 +128,7 @@ set_plist_value() {
 set_plist_value CFBundleName string "$APP_NAME"
 set_plist_value CFBundleDisplayName string "$APP_NAME"
 set_plist_value CFBundleIdentifier string "com.github.alexandriax.pathcopy"
-set_plist_value CFBundleShortVersionString string "1.0.0"
+set_plist_value CFBundleShortVersionString string "$APP_VERSION"
 set_plist_value CFBundleVersion string "1"
 set_plist_value CFBundleIconFile string "AppIcon"
 set_plist_value LSApplicationCategoryType string "public.app-category.utilities"

@@ -68,6 +68,9 @@ can be supplied without editing the source:
 ./scripts/build-app.sh --name Path --output "$PWD/dist/Path.app"
 ```
 
+The bundle version is read from [`VERSION`](VERSION), keeping release tags and
+compiled app metadata aligned.
+
 Build requirements are all part of macOS: `osacompile`, `sips`, `iconutil`,
 `codesign`, and `pbcopy`. No package manager, runtime download, or
 machine-specific path is required.
