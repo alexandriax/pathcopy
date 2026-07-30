@@ -18,6 +18,7 @@ trap cleanup EXIT
 
 PLIST="$APP_PATH/Contents/Info.plist"
 PLIST_BUDDY="/usr/libexec/PlistBuddy"
+EXPECTED_VERSION="$(cat "$REPO_ROOT/VERSION")"
 
 [[ -x "$REPO_ROOT/bin/pathcopy" ]]
 [[ -f "$APP_PATH/Contents/Resources/AppIcon.icns" ]]
@@ -25,6 +26,8 @@ PLIST_BUDDY="/usr/libexec/PlistBuddy"
   "com.github.alexandriax.pathcopy" ]]
 [[ "$("$PLIST_BUDDY" -c "Print :CFBundleIconFile" "$PLIST")" == \
   "AppIcon" ]]
+[[ "$("$PLIST_BUDDY" -c "Print :CFBundleShortVersionString" "$PLIST")" == \
+  "$EXPECTED_VERSION" ]]
 [[ "$("$PLIST_BUDDY" -c "Print :CFBundleDocumentTypes:0:CFBundleTypeExtensions:0" "$PLIST")" == \
   "*" ]]
 
